@@ -6,7 +6,7 @@ from langchain_community.embeddings import HuggingFaceEmbeddings
 
 
 DATA_PATH = "./data/resume.csv"
-FAISS_PATH = "./vectorstore/faiss"
+FAISS_PATH = "./vectorstore"
 EMBEDDING_MODEL = "sentence-transformers/all-MiniLM-L6-v2"
 
 
@@ -14,8 +14,8 @@ def initiate_vectorstore():
   df = pd.read_csv(DATA_PATH)
   loader = DataFrameLoader(df, page_content_column="Resume_str")
   text_splitter = RecursiveCharacterTextSplitter(
-    chunk_size = 400,
-    chunk_overlap = 40,
+    chunk_size = 512,
+    chunk_overlap = 51,
   )
   embedding_model = HuggingFaceEmbeddings(
         model_name=EMBEDDING_MODEL,
